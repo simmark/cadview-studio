@@ -302,6 +302,9 @@ dialog::backdrop{background:rgba(18,26,24,.45)}
 .mstrip .ms-value .unit{font:500 13px var(--sl-font-mono);color:var(--sl-muted);margin-left:5px}
 .mstrip .ms-what{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sl-muted);min-width:0;white-space:nowrap;overflow:hidden}
 .mstrip .ms-actions{display:flex;align-items:center;gap:6px;flex:none}
+.mstrip .lockbtn{gap:6px;white-space:nowrap}
+.mstrip .lockbtn[aria-pressed="true"]{background:var(--cv-active);color:var(--sl-accent-text);border-color:transparent}
+@media (max-width:560px){ .mstrip{flex-wrap:wrap} .mstrip .ms-hint{flex-basis:100%} .mstrip .ms-actions{margin-left:auto} .mstrip[data-state="result"] .ms-main{flex-basis:100%} }
 .aim{position:absolute;inset:0;z-index:7;pointer-events:none}
 .aim-reticle{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--sl-accent);border-radius:50%;box-shadow:0 0 0 2px var(--cv-float)}
 .aim-reticle::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--sl-accent)}
@@ -359,6 +362,7 @@ dialog::backdrop{background:rgba(18,26,24,.45)}
   .cv-app[data-left="open"] .cv-left,.cv-app[data-right="open"] .cv-right{transform:none !important}
   .cv-left::before,.cv-right::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--sl-line-2);margin:8px auto 0;flex:none}
   .panel-head{padding-top:8px}
+  .cv-status .local{display:none}
 }
 @media (max-width:900px){ .sheet-close{display:inline-flex} }
 @media (pointer:coarse){ .btn{height:40px} .btn.icon{width:40px} .trow{height:38px} .viewbar .btn{height:40px} .viewbar .btn.icon{width:40px} .secbar input[type=range]{height:44px} }

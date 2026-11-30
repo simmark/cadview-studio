@@ -1,10 +1,10 @@
 {
   "edition": "viewer",
   "label": "CADVIEW Studio",
-  "version": "0.2.1",
-  "commit": "340ce7c",
-  "built": "2026-11-30T15:09:38.313Z",
-  "cache": "cadview-viewer-28770b53f8",
-  "files": 105,
-  "bytes": 9755825
+  "version": "0.2.2",
+  "commit": "e57bd54",
+  "built": "2026-11-30T18:03:51.977Z",
+  "cache": "cadview-viewer-b25a0e3ab4",
+  "files": 106,
+  "bytes": 9761223
 }

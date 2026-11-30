@@ -70,6 +70,7 @@
 <link rel="modulepreload" href="../../src/viewer/gizmo.js">
 <link rel="modulepreload" href="../../apps/cadview/js/aim.js">
 <link rel="modulepreload" href="../../apps/cadview/js/dom.js">
+<link rel="modulepreload" href="../../apps/cadview/js/back.js">
 <link rel="modulepreload" href="../../apps/cadview/js/i18n.js">
 <link rel="modulepreload" href="../../apps/cadview/js/panels.js">
 <link rel="modulepreload" href="../../apps/cadview/js/icons.js">
@@ -77,7 +78,7 @@
 <link rel="modulepreload" href="../../apps/cadview/js/inspect.js">
 <link rel="modulepreload" href="../../src/viewer/gyro.js">
 <script>
-if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register(new URL('../../sw.js', document.baseURI), { scope: new URL('../../', document.baseURI).href }).catch(() => {}));
+if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register(new URL('../../sw.js', document.baseURI), { scope: new URL('../../', document.baseURI).href, updateViaCache: 'none' }).then(r => r.update()).catch(() => {}));
 </script>
 </head>
 <body>
