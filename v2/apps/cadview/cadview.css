@@ -146,6 +146,8 @@ button,input,select{font:inherit;color:inherit}
 .dock{left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:5px;max-width:calc(100% - 28px);overflow-x:auto;scrollbar-width:none}
 .dock .btn{height:36px;padding:0 10px;font-size:13px}
 .dock .btn.icon{width:36px}
+.dock .btn.tool .lbl{display:none}
+.dock[data-scroll="true"]{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
 .dock .btn[aria-pressed="true"]{background:var(--cv-active);color:var(--sl-accent-text)}
 .dock .group-label{font:600 10px var(--sl-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sl-faint);padding:0 6px}
 .seg{display:inline-flex;padding:2px;border-radius:8px;background:var(--cv-chip);gap:2px}
@@ -270,6 +272,45 @@ dialog::backdrop{background:rgba(18,26,24,.45)}
 .insp-status[data-state="active"]{color:var(--sl-ok,#2f7d5b)}
 .insp-status[data-state="denied"],.insp-status[data-state="silent"],.insp-status[data-state="unsupported"]{color:var(--sl-warn,#a9701c)}
 
+/* ---------------------------------------------------------------- floating controls: section, measuring, aiming */
+.sheet-close{display:none}
+.viewbar .sep{width:1px;align-self:stretch;margin:4px 3px;background:var(--sl-line)}
+.secchip{top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:3px;border-color:var(--sl-accent);max-width:calc(100% - 24px)}
+.secchip button{display:inline-flex;align-items:center;gap:7px;height:32px;border:0;background:none;border-radius:8px;cursor:pointer;font:500 13px var(--sl-font-sans);color:var(--sl-text);white-space:nowrap}
+.secchip .chip-main{padding:0 10px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.secchip .chip-main span{overflow:hidden;text-overflow:ellipsis}
+.secchip .chip-main .ico{color:var(--sl-accent)}
+.secchip .chip-x{width:32px;justify-content:center;color:var(--sl-muted)}
+.secchip button:hover{background:var(--cv-hover)}
+.secbar,.mstrip{left:50%;transform:translateX(-50%);bottom:70px;width:min(560px,calc(100% - 24px));padding:10px 12px}
+.secbar{display:flex;align-items:center;gap:12px;padding:6px 10px 6px 14px}
+.secbar .sec-top{display:flex;align-items:center;gap:8px;flex:none}
+.secbar .sec-label{font:600 11px var(--sl-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sl-faint);white-space:nowrap}
+.secbar .sec-value{display:inline-flex;align-items:baseline;gap:4px}
+.secbar .sec-val{width:88px;height:30px;padding:0 8px;border:1px solid var(--sl-line-2);border-radius:7px;background:var(--sl-panel);font:600 15px var(--sl-font-mono);font-variant-numeric:tabular-nums;text-align:right}
+.secbar .unit{font:500 12px var(--sl-font-mono);color:var(--sl-muted)}
+.secbar .sec-tip{display:none;font-size:12px;color:var(--sl-muted);white-space:nowrap}
+@media (min-width:1100px){ .secbar{width:min(720px,calc(100% - 24px))} .secbar .sec-tip{display:block} }
+.secbar .sec-row{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+.secbar input[type=range]{flex:1;min-width:0;height:36px;accent-color:var(--sl-accent);touch-action:pan-x}
+.secbar .sec-hint,.mstrip .ms-hint{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--sl-muted);line-height:1.35}
+.secbar .sec-hint .ico,.mstrip .ms-hint .ico{color:var(--sl-accent)}
+.mstrip{display:flex;align-items:center;gap:10px}
+.mstrip .ms-hint{flex:1;min-width:0}
+.mstrip .ms-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mstrip .ms-value{font:600 22px var(--sl-font-serif);font-variant-numeric:tabular-nums;line-height:1.1}
+.mstrip .ms-value .unit{font:500 13px var(--sl-font-mono);color:var(--sl-muted);margin-left:5px}
+.mstrip .ms-what{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sl-muted);min-width:0;white-space:nowrap;overflow:hidden}
+.mstrip .ms-actions{display:flex;align-items:center;gap:6px;flex:none}
+.aim{position:absolute;inset:0;z-index:7;pointer-events:none}
+.aim-reticle{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--sl-accent);border-radius:50%;box-shadow:0 0 0 2px var(--cv-float)}
+.aim-reticle::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--sl-accent)}
+.aim-loupe{position:absolute;left:0;top:0;width:132px;height:132px;border-radius:50%;border:2px solid var(--sl-accent);box-shadow:var(--sl-shadow-l),0 0 0 3px var(--cv-float);background:var(--cv-viewport)}
+.aim-tag{position:absolute;left:0;top:0;padding:3px 8px;border-radius:7px;background:var(--cv-float);border:1px solid var(--cv-float-line);font:600 12px var(--sl-font-mono);white-space:nowrap}
+.cv-app[data-immersive="true"] .secbar,.cv-app[data-immersive="true"] .mstrip{display:none}
+/* a section stays active in fullscreen: keep it visible there, below the top row */
+.cv-app[data-immersive="true"] .secchip{z-index:8;top:calc(max(10px,env(safe-area-inset-top)) + 54px);left:max(10px,env(safe-area-inset-left));transform:none}
+
 /* ---------------------------------------------------------------- responsive */
 @media (max-width:1180px){ :root{--cv-left:240px;--cv-right:290px} .cv-tab .key{display:none} }
 @media (max-width:900px){
@@ -290,13 +331,35 @@ dialog::backdrop{background:rgba(18,26,24,.45)}
   .cv-bar{gap:4px;padding:0 6px}
   .cv-lockup .name{display:none}
   .cv-tabs{margin-left:2px;flex:none}
-  .cv-tab{padding:0 8px}
+  .cv-tab{padding:0 9px}
+  .cv-tab[aria-selected="true"] .lbl{display:inline;font-size:13px}
+  [data-edition="pro"] .cv-tab[aria-selected="true"] .lbl{display:none}
   .cv-bar .btn.primary{width:38px;padding:0}
-  .dock .seg .lbl,.dock .group-label{display:none}
   .cv-actions .hide-sm{display:none}
-  .dock .btn .lbl{display:none}
-  .viewbar{top:auto;bottom:70px}
   .cv-viewcube{transform:scale(.8);transform-origin:top right}
+  /* one bottom bar with labels under the icons instead of two icon rows */
+  .dock{bottom:10px;padding:4px;gap:0;max-width:calc(100% - 16px)}
+  .dock .group-label{display:none}
+  .dock .btn,.dock .seg button{flex-direction:column;justify-content:center;gap:3px;height:54px;min-width:50px;padding:0 5px;font-size:11px;line-height:1.1}
+  .dock .btn .lbl,.dock .seg .lbl,.dock .btn.tool .lbl{display:block;font-size:11px;font-weight:500}
+  .dock .btn.icon.tool{width:auto;min-width:58px;padding:0 7px}
+  .dock .seg{padding:2px}
+  .dock .sep{margin:6px 2px}
+  /* view tools: a labelled column on the right edge, below the view cube */
+  .viewbar.compact{top:104px;left:auto;right:8px;flex-direction:column;gap:2px;padding:4px}
+  .viewbar .btn.tall{flex-direction:column;gap:3px;height:54px;width:56px;padding:0;font-size:11px;line-height:1.1}
+  .viewbar .btn.tall .lbl{display:block}
+  .secbar,.mstrip{bottom:76px;width:calc(100% - 16px)}
+  .secbar{flex-direction:column;align-items:stretch;gap:2px;padding:8px 10px}
+  .secchip{top:10px;left:8px;transform:none;max-width:calc(100% - 120px)}
+  .mstrip .ms-value{font-size:20px}
+  /* panels become bottom sheets: the model stays visible above them */
+  .cv-main{overflow:hidden}
+  .cv-left,.cv-right{top:auto !important;bottom:0;left:0 !important;right:0 !important;width:auto !important;max-height:64%;border-radius:16px 16px 0 0;transform:translateY(104%) !important}
+  .cv-app[data-left="open"] .cv-left,.cv-app[data-right="open"] .cv-right{transform:none !important}
+  .cv-left::before,.cv-right::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--sl-line-2);margin:8px auto 0;flex:none}
+  .panel-head{padding-top:8px}
 }
-@media (pointer:coarse){ .btn{height:40px} .btn.icon{width:40px} .trow{height:38px} }
+@media (max-width:900px){ .sheet-close{display:inline-flex} }
+@media (pointer:coarse){ .btn{height:40px} .btn.icon{width:40px} .trow{height:38px} .viewbar .btn{height:40px} .viewbar .btn.icon{width:40px} .secbar input[type=range]{height:44px} }
 @media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} }

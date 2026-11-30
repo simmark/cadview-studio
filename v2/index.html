@@ -66,7 +66,9 @@
 <link rel="modulepreload" href="../../src/viewer/theme.js">
 <link rel="modulepreload" href="../../src/viewer/viewcube.js">
 <link rel="modulepreload" href="../../src/viewer/overlays.js">
+<link rel="modulepreload" href="../../src/viewer/section-handle.js">
 <link rel="modulepreload" href="../../src/viewer/gizmo.js">
+<link rel="modulepreload" href="../../apps/cadview/js/aim.js">
 <link rel="modulepreload" href="../../apps/cadview/js/dom.js">
 <link rel="modulepreload" href="../../apps/cadview/js/i18n.js">
 <link rel="modulepreload" href="../../apps/cadview/js/panels.js">
@@ -94,6 +96,10 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListe
       <div class="float viewbar" id="viewbar"></div>
       <div class="float dock" id="dock" role="toolbar"></div>
       <div class="float hud" id="hud" hidden></div>
+      <div class="float secchip" id="secchip" hidden></div>
+      <div class="float secbar" id="secbar" hidden></div>
+      <div class="float mstrip" id="mstrip" hidden aria-live="polite"></div>
+      <div class="aim" id="aim" hidden><canvas class="aim-loupe"></canvas><div class="aim-reticle"></div><div class="aim-tag"></div></div>
       <div class="insp" id="insp" hidden></div>
       <div class="empty" id="empty"></div>
       <div class="drop" id="drop"></div>
