@@ -1,171 +1,118 @@
 <!DOCTYPE html>
-
-<html lang="de" data-theme="dark">
+<html lang="de" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="#121A18" id="appThemeColor" name="theme-color"/>
-<meta content="CADVIEW Studio" name="application-name"/>
-<meta content="yes" name="apple-mobile-web-app-capable"/>
-<meta content="CADVIEW" name="apple-mobile-web-app-title"/>
-<link href="./manifest.webmanifest?v=1.5.0" rel="manifest"/>
-<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
-<link href="./icons/icon-192.png" rel="apple-touch-icon"/>
-<meta content="CADVIEW Studio – STEP, IGES und 3D Modelle im Browser betrachten, Materialien zuweisen, Bauteile ausblenden und exportieren." name="description"/>
-<title>CADVIEW Studio — 3D CAD Viewer</title>
-<link href="./styles.css?v=1.2.0" rel="stylesheet"/><link href="./enhancements.css?v=1.3.0" rel="stylesheet"/>
+<meta charset="utf-8">
+<base href="./apps/cadview/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F1E9">
+<title>CADVIEW Studio · SIMONLATION</title>
+<meta name="description" content="CADVIEW Studio: STEP-, IGES- und NEXF-Modelle im Browser ansehen, messen und schneiden. Lokal, ohne Upload.">
+<link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="./assets/sl/fonts.css">
+<link rel="stylesheet" href="./assets/sl/tokens.css">
+<link rel="stylesheet" href="./cadview.css">
 <script type="importmap">
-  {"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}
-  </script>
-<link href="./rework.css?v=1.5.0" rel="stylesheet"/><link rel="stylesheet" href="./mobile/inspection.css?v=m2"/>
-<link rel="stylesheet" href="./assets/sl/fonts.css?v=sl5">
-<link rel="stylesheet" href="./assets/sl/tokens.css?v=sl5">
-<link rel="stylesheet" href="./assets/sl/app.css?v=sl5">
-<link rel="stylesheet" href="./assets/sl/workbench.css?v=sl5">
-<link rel="stylesheet" href="./workbench.css?v=sl5">
+{ "imports": {
+  "three": "../../vendor/three/build/three.module.min.js",
+  "three/addons/": "../../vendor/three/examples/jsm/",
+  "three-mesh-bvh": "../../vendor/three-mesh-bvh/three-mesh-bvh.js"
+} }
+</script>
+<script>
+  // theme before first paint (shared key with the other SIMONLATION tools)
+  try { const t = localStorage.getItem('sl-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="modulepreload" href="../../apps/cadview/js/entry-viewer.js">
+<link rel="modulepreload" href="../../apps/cadview/js/edition-viewer.js">
+<link rel="modulepreload" href="../../apps/cadview/js/edition.js">
+<link rel="modulepreload" href="../../src/index-view.js">
+<link rel="modulepreload" href="../../src/register/view.js">
+<link rel="modulepreload" href="../../src/measure/builtins.js">
+<link rel="modulepreload" href="../../src/core/registry.js">
+<link rel="modulepreload" href="../../src/core/ids.js">
+<link rel="modulepreload" href="../../src/core/math.js">
+<link rel="modulepreload" href="../../src/core/mesh.js">
+<link rel="modulepreload" href="../../src/formats/builtin.js">
+<link rel="modulepreload" href="../../src/core/diagnostics.js">
+<link rel="modulepreload" href="../../src/kernel/port.js">
+<link rel="modulepreload" href="../../src/formats/stl.js">
+<link rel="modulepreload" href="../../src/formats/hash.js">
+<link rel="modulepreload" href="../../src/formats/report.js">
+<link rel="modulepreload" href="../../src/formats/nexf/register.js">
+<link rel="modulepreload" href="../../src/formats/nexf/index.js">
+<link rel="modulepreload" href="../../src/formats/nexf/zip.js">
+<link rel="modulepreload" href="../../src/formats/nexf/json-splice.js">
+<link rel="modulepreload" href="../../src/formats/nexf/schema-map.js">
+<link rel="modulepreload" href="../../src/api.js">
+<link rel="modulepreload" href="../../src/engine.js">
+<link rel="modulepreload" href="../../src/core/events.js">
+<link rel="modulepreload" href="../../src/core/history.js">
+<link rel="modulepreload" href="../../src/core/geometry.js">
+<link rel="modulepreload" href="../../src/topology/mesh-topology.js">
+<link rel="modulepreload" href="../../src/topology/fit.js">
+<link rel="modulepreload" href="../../src/topology/edges.js">
+<link rel="modulepreload" href="../../src/topology/fingerprint.js">
+<link rel="modulepreload" href="../../src/topology/selectors.js">
+<link rel="modulepreload" href="../../apps/cadview/js/app.js">
+<link rel="modulepreload" href="../../src/viewer/formats-three.js">
+<link rel="modulepreload" href="../../src/kernel/browser.js">
+<link rel="modulepreload" href="../../src/kernel/rpc.js">
+<link rel="modulepreload" href="../../src/kernel/light/convert.js">
+<link rel="modulepreload" href="../../src/viewer/viewport.js">
+<link rel="modulepreload" href="../../src/viewer/scene-sync.js">
+<link rel="modulepreload" href="../../src/viewer/navigation.js">
+<link rel="modulepreload" href="../../src/viewer/picking.js">
+<link rel="modulepreload" href="../../src/viewer/theme.js">
+<link rel="modulepreload" href="../../src/viewer/viewcube.js">
+<link rel="modulepreload" href="../../src/viewer/overlays.js">
+<link rel="modulepreload" href="../../src/viewer/section-handle.js">
+<link rel="modulepreload" href="../../src/viewer/gizmo.js">
+<link rel="modulepreload" href="../../apps/cadview/js/aim.js">
+<link rel="modulepreload" href="../../apps/cadview/js/dom.js">
+<link rel="modulepreload" href="../../apps/cadview/js/back.js">
+<link rel="modulepreload" href="../../apps/cadview/js/i18n.js">
+<link rel="modulepreload" href="../../apps/cadview/js/panels.js">
+<link rel="modulepreload" href="../../apps/cadview/js/icons.js">
+<link rel="modulepreload" href="../../apps/cadview/js/format.js">
+<link rel="modulepreload" href="../../apps/cadview/js/inspect.js">
+<link rel="modulepreload" href="../../src/viewer/gyro.js">
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register(new URL('../../sw.js', document.baseURI), { scope: new URL('../../', document.baseURI).href, updateViaCache: 'none' }).then(r => r.update()).catch(() => {}));
+</script>
 </head>
 <body>
-<div class="app">
-<header class="topbar sl-workbench-header">
-<div class="brand">
-    <a class="sl-workbench-brand" href="https://simonlation.com/launcher.html" aria-label="SIMONLATION Launcher">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="sl-workbench-tool-icon sl-workbench-tool-icon--light" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="14" fill="#203A34"/><path fill="none" stroke="#F3F1E8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M32 11 50 21V43L32 53 14 43V21Z"/><path fill="none" stroke="#F3F1E8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M14 21 32 31 50 21"/><path fill="none" stroke="#BB5031" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M32 31V53"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="sl-workbench-tool-icon sl-workbench-tool-icon--dark" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="14" fill="#F3F1E8"/><path fill="none" stroke="#203A34" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M32 11 50 21V43L32 53 14 43V21Z"/><path fill="none" stroke="#203A34" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M14 21 32 31 50 21"/><path fill="none" stroke="#BB5031" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M32 31V53"/></svg>
-      <span class="sl-workbench-name">CADVIEW Studio</span>
-      <span class="sl-workbench-by"><em>by</em><img class="sl-workbench-wordmark sl-workbench-wordmark--light" src="./assets/sl/brand/wordmark-light.svg" alt=""><img class="sl-workbench-wordmark sl-workbench-wordmark--dark" src="./assets/sl/brand/wordmark-dark.svg" alt=""></span>
-    </a>
-    <span class="sl-status" data-state="beta">Beta 1.5.0</span>
+<div class="cv-app" id="app" data-left="open" data-right="open">
+  <header class="cv-bar">
+    <button class="btn icon hide-lg" id="btnLeft" aria-controls="left" aria-label="Modell"></button>
+    <a class="cv-lockup" href="https://simonlation.com/launcher.html" aria-label="SIMONLATION Launcher" id="lockup"></a>
+    <nav class="cv-tabs" id="tabs" role="tablist" aria-label="Arbeitsmodus"></nav>
+    <div class="cv-spacer"></div>
+    <div class="cv-file" id="fileChip" hidden></div>
+    <div class="cv-actions" id="actions"></div>
+  </header>
+  <div class="cv-main">
+    <aside class="cv-panel cv-left" id="left" aria-label="Modell"></aside>
+    <main class="cv-stage" id="stage" aria-label="3D-Ansicht">
+      <div class="float viewbar" id="viewbar"></div>
+      <div class="float dock" id="dock" role="toolbar"></div>
+      <div class="float hud" id="hud" hidden></div>
+      <div class="float secchip" id="secchip" hidden></div>
+      <div class="float secbar" id="secbar" hidden></div>
+      <div class="float mstrip" id="mstrip" hidden aria-live="polite"></div>
+      <div class="aim" id="aim" hidden><canvas class="aim-loupe"></canvas><div class="aim-reticle"></div><div class="aim-tag"></div></div>
+      <div class="insp" id="insp" hidden></div>
+      <div class="empty" id="empty"></div>
+      <div class="drop" id="drop"></div>
+      <div class="float busy" id="busy"><span class="spinner"></span><span id="busyText"></span></div>
+    </main>
+    <aside class="cv-panel cv-right" id="right" aria-label="Eigenschaften"></aside>
   </div>
-<div class="top-actions"><label class="lang-control" title="Sprache / Language"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select aria-label="Sprache / Language" id="languageSelect"><option value="de">DE</option><option value="en">EN</option></select></label>
-<button class="top-btn primary sl-btn sl-btn--primary" id="openButton" type="button"><span class="b-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span> Modell öffnen</button>
-<button class="top-btn sl-btn" id="demoButton" title="Beispielbaugruppe anzeigen" type="button">Demo</button><button class="top-btn sl-btn" id="themeButton" title="Helles Design" aria-label="Helles Design" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="top-btn sl-btn" id="installButton" title="CADVIEW als App installieren" aria-label="CADVIEW als App installieren" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m9 9 3 3 3-3"/></svg></button>
-<div class="top-sep"></div>
-<button class="top-btn sl-btn" id="screenshotButton" title="3D-Ansicht als PNG speichern" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg> <span class="hide-small">Screenshot</span></button>
-<div class="dropdown-anchor">
-<button aria-expanded="false" class="top-btn export-main sl-btn" id="exportButton" type="button">Exportieren <span class="tiny-caret">⌄</span></button>
-<div class="export-menu hidden" id="exportMenu">
-<div class="export-select"><label for="exportGrouping">GLB-Struktur</label><select id="exportGrouping"><option value="original">Originale Baugruppe</option><option value="category">Nach Kategorien</option><option value="material">Nach Materialien</option><option value="category-material">Kategorie → Material</option></select></div><button data-export="glb"><strong>GLB</strong><span>3D-Modell mit gruppierten Materialien</span></button>
-<button data-export="stl"><strong>STL</strong><span>Geometrie für 3D-Druck</span></button>
-<button data-export="obj"><strong>OBJ</strong><span>Geometrie ohne MTL-Datei</span></button><button data-export="step"><strong>STEP (Original)</strong><span>Unveränderte CAD-Datei; Dreh-Export noch nicht verfügbar</span></button><button data-export="project"><strong>Projekt JSON</strong><span>Rotationen, Kategorien, Materialien, Maße</span></button>
+  <footer class="cv-status" id="status"></footer>
 </div>
-</div>
-<button type="button" class="top-btn sl-btn" id="drawerTools" aria-controls="rightSidebar" data-inspect-de="Werkzeuge" data-inspect-en="Tools">Werkzeuge</button><button type="button" id="desktopFullscreen" data-inspect-de="Vollbild" data-inspect-en="Fullscreen" class="top-btn sl-btn">Vollbild</button><button class="top-btn help-link sl-btn" id="helpButton" title="Hilfe und Tastenkürzel / Help and shortcuts" aria-label="Hilfe und Tastenkürzel / Help and shortcuts" type="button">?</button>
-</div>
-</header>
-<div class="inspection-head">
-<button type="button" id="exitInspection" data-inspect-de="‹ Zurück" data-inspect-en="‹ Back" >‹ Zurück</button><span id="gyroStatus" role="status"></span><button type="button" id="gyroToggle" data-inspect-de="Gyro · Test" data-inspect-en="Gyro · Beta" aria-pressed="false">Gyro · Test</button><button type="button" id="gyroCenter" data-inspect-de="Zentrieren" data-inspect-en="Recenter" >Zentrieren</button></div>
-<div class="workspace"><div class="part-hud">
-<button id="selectedPartChip" type="button" aria-controls="leftSidebar" aria-expanded="false"><span id="partCaption">Modellbaum</span> ▾</button>
-<button id="partTools" type="button" aria-controls="partActions" aria-expanded="false"><span data-inspect-de="Werkzeuge" data-inspect-en="Tools">Werkzeuge</span> ▾</button>
-</div>
-<div id="partActions" class="inspection-actions" hidden>
-<button type="button" id="touchHide" data-inspect-de="Ausblenden" data-inspect-en="Hide" >Ausblenden</button><button type="button" id="touchFocus" data-inspect-de="Fokus" data-inspect-en="Focus" >Fokus</button><button type="button" id="touchUndo" data-inspect-de="Rückgängig" data-inspect-en="Undo visibility" >Rückgängig</button><button type="button" id="quickIsolate" data-inspect-de="Alleine anzeigen" data-inspect-en="Isolate">Alleine anzeigen</button><button type="button" id="quickShowAll" data-inspect-de="Alle anzeigen" data-inspect-en="Show all">Alle anzeigen</button><label id="gyroModeLabel"><span data-inspect-de="Gyro-Modus" data-inspect-en="Gyro mode">Gyro-Modus</span><select id="gyroMode"><option value="orbit" data-inspect-de="Umkreisen" data-inspect-en="Orbit">Umkreisen</option><option value="look" data-inspect-de="Am Standort umsehen" data-inspect-en="Look around">Am Standort umsehen</option></select></label>
-</div>
-<aside class="sidebar sidebar-left" id="leftSidebar">
-<div class="sidebar-title"><div><span class="eyebrow">PROJEKT</span><h2>Modellstruktur</h2></div><button class="icon-button mobile-close" id="closeLeft" title="Schließen" type="button">×</button></div>
-<div class="file-card" id="fileCard"><span class="file-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span><div class="file-text"><strong id="fileName">Demo · Präzisionsbaugruppe</strong><span id="fileMeta">6 Komponenten · Demo</span></div><span class="online-indicator"></span></div>
-<div class="section-top"><span>BAUTEILE</span><span class="count-pill" id="partCount">6</span></div>
-<div class="inspection-actions"><button type="button" id="touchMulti" data-inspect-de="Mehrfachwahl" data-inspect-en="Multi-select" aria-pressed="false">Mehrfachwahl</button></div><div class="tree-tools"><input aria-label="Bauteile suchen" autocomplete="off" id="treeSearch" placeholder="Bauteile suchen …" type="search"/><button id="showAllButton" title="Alle Teile sichtbar machen" aria-label="Alle Teile sichtbar machen" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="hideAllButton" title="Alle Teile ausblenden" aria-label="Alle Teile ausblenden" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
-<p class="tree-help">Mehrfachauswahl: Strg-Klick, Umschalt-Klick oder Strg im 3D-Modell.</p><div class="tree-scroll" id="treeScroll"><div aria-label="Baugruppenstruktur" class="assembly-tree" id="assemblyTree"></div></div>
-<div class="left-bottom">
-<div class="section-top"><span>SCHNELLZUGRIFF</span></div>
-<div class="quick-grid"><button id="fitButton" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span> Alles einpassen</button><button id="isolateButton" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span> Isolieren</button><button id="resetVisibilityButton" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></span> Sichtbarkeit</button><button id="clearSelectionButton" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span> Auswahl aufheben</button></div>
-<div class="privacy-note"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><strong>Lokal im Browser</strong><span>Deine CAD-Datei wird nicht auf einen Server hochgeladen.</span></div></div>
-</div>
-</aside>
-<main class="viewport-shell" id="viewportShell">
-<div class="viewport-toolbar"><div class="view-toggle"><button class="active" data-view="iso" type="button">3D</button><button data-view="top" type="button">Oben</button><button data-view="front" type="button">Vorne</button><button data-view="right" type="button">Rechts</button><button data-view="left" type="button">Links</button><button data-view="back" type="button">Hinten</button><button data-view="bottom" type="button">Unten</button></div><button class="viewport-reset" id="viewportReset" title="Ansicht zurücksetzen (0)" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg> Einpassen</button><button type="button" id="interactionModeToggle" class="viewport-reset interaction-mode" aria-pressed="false" title="Zwischen Kameradrehung und direkter Bauteildrehung umschalten">Kamera mit Maus drehen</button><div class="camera-tools" role="group" aria-label="Kamera drehen / Orbit camera">
-<button type="button" data-orbit="left" title="Kamera 30° links drehen / Orbit left" aria-label="Kamera links drehen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-2"/></svg></button>
-<button type="button" data-orbit="right" title="Kamera 30° rechts drehen / Orbit right" aria-label="Kamera rechts drehen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h2"/></svg></button>
-<button type="button" data-orbit="up" title="Kamera nach oben kippen / Tilt up" aria-label="Kamera nach oben kippen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-<button type="button" data-orbit="down" title="Kamera nach unten kippen / Tilt down" aria-label="Kamera nach unten kippen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
-</div><button type="button" id="quickRotateModel" class="viewport-reset" title="Ausgewähltes Bauteil um 90° drehen, ohne Auswahl ganzes Modell / Rotate selected part 90°"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v5h5"/></svg> Teil 90°</button><div class="toolbar-right"><button aria-pressed="false" class="toolbar-btn" id="wireframeButton" title="Kanten anzeigen" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg> <span>Kanten</span></button><button aria-pressed="false" class="toolbar-btn" id="measureButton" title="Zwei Punkte auf dem Modell anklicken" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg> <span>Messen</span></button><button aria-pressed="false" class="toolbar-btn" id="sectionButton" title="Schnitt durch Modell" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 20 20 4"/></svg> <span>Schnitt</span></button><button class="toolbar-btn" id="dimensionButton" title="Abmessungen der Auswahl anzeigen" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><path d="M9 12h6M12 9v6"/></svg> <span>Bemaßung</span></button><button class="toolbar-btn" id="renderButton" title="Studio-Rendering" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg> <span>Studio</span></button><button class="toolbar-btn" id="undoMeasureButton" title="Letzte Messung rückgängig / Undo measurement" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg> <span>Messung zurück</span></button><button aria-pressed="true" class="toolbar-btn" id="toggleMeasuresButton" title="Maße ein- oder ausblenden" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> <span>Maße</span></button><button aria-pressed="true" class="toolbar-btn" id="gridButton" title="Raster ein-/ausblenden" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><rect x="3" y="3" width="18" height="18" rx="1"/></svg> <span>Raster</span></button></div></div>
-<div aria-label="Interaktiver 3D Viewer" class="canvas-area" id="canvasArea" role="region"><canvas id="cadCanvas"></canvas><div id="cadInteractionLayer" class="cad-interaction-layer" tabindex="0" role="application" aria-label="3D Modell: linke Maustaste drehen, rechte Maustaste verschieben, Mausrad zoomen / Orbit, pan, zoom"></div><div class="render-notice hidden" id="renderNotice" role="alert"><span id="renderNoticeText">3D-Ansicht konnte nicht dargestellt werden.</span><button id="renderRecover" type="button">Ansicht zurücksetzen</button></div><div class="welcome-tips hidden" id="welcomeTips"><div class="welcome-label">CADVIEW STUDIO · QUICK START</div><strong id="welcomeTitle">Dein 3D-Arbeitsplatz</strong><p id="welcomeDescription">Modell öffnen oder Demo testen. Mit der Maus drehen und zoomen. <kbd>0</kbd> setzt die Ansicht zurück.</p><div class="welcome-actions"><button id="welcomeDemo" type="button">Demo testen</button><button id="welcomeHelp" type="button">Steuerung anzeigen</button><button aria-label="Hinweis schließen" id="welcomeDismiss" type="button">✕</button></div></div><div aria-label="Drehbares Weltkoordinatensystem X Y Z" class="axis-widget"><button class="axis-mode" id="axisModeButton" title="Weltachsen / Teilachsen" type="button">Welt</button><canvas aria-hidden="true" height="200" id="orientationCanvas" width="200"></canvas><div class="axis-title" id="axisHint">WELTACHSEN · XYZ</div></div><div aria-hidden="true" class="snap-marker hidden" id="snapMarker"></div>
-<div class="empty-overlay hidden" id="emptyOverlay"><span class="empty-glyph">◇</span><h2>Dein Modell beginnt hier.</h2><p>Ziehe eine STEP-, IGES-, STL-, OBJ- oder GLB-Datei in dieses Fenster.</p><button class="top-btn primary" id="emptyOpen" type="button">Datei auswählen</button></div>
-<div class="drop-overlay hidden" id="dropOverlay"><div class="drop-inner"><span>↥</span><h2>3D-Modell ablegen</h2><p>STEP · IGES · STL · OBJ · GLB · GLTF · BREP</p></div></div>
-<div class="loading-overlay hidden" id="loadingOverlay"><div class="loader"></div><strong id="loadingText">CAD-Datei wird eingelesen …</strong><p id="loadingDetail">Bei komplexen STEP-Baugruppen kann das einen Moment dauern.</p></div>
-
-<div class="measure-label hidden" id="measureLabel"></div>
-<div class="input-feedback" id="inputFeedback" aria-live="off">Linke Maustaste ziehen: Kamera drehen</div><div class="viewport-hint" id="viewportHint">Drehen: links · Zoomen: Rad · Verschieben: rechts · <kbd>?</kbd> Tastenkürzel</div>
-</div>
-<div class="viewport-bottom"><div class="status-left"><span class="status-dot"></span><span id="statusText">Bereit – Demo geladen</span><span class="status-divider">|</span><span id="meshInfo">6 Bauteile</span></div><div class="status-right"><span id="unitText">Einheit: mm</span><span class="status-divider">|</span><span id="trisInfo">— Dreiecke</span></div></div>
-</main>
-<aside class="sidebar sidebar-right" id="rightSidebar">
-<div class="sidebar-title right-title"><div><span class="eyebrow">EIGENSCHAFTEN</span><h2>Inspektor</h2></div><button class="icon-button mobile-close" id="closeRight" title="Schließen" type="button">×</button></div>
-<div class="right-scroll"><div class="inspection-actions"><button type="button" id="touchMeasure" data-inspect-de="Messen" data-inspect-en="Measure" aria-pressed="false">Messen</button><button type="button" id="touchSection" data-inspect-de="Schnitt" data-inspect-en="Section" aria-pressed="false">Schnitt</button><button type="button" id="touchFit" data-inspect-de="Einpassen" data-inspect-en="Fit view" >Einpassen</button><button type="button" id="touchTheme" data-inspect-de="Hell / Dunkel" data-inspect-en="Light / dark" >Hell / Dunkel</button><button type="button" id="touchPng" data-inspect-de="Bild speichern" data-inspect-en="Save image">Bild speichern</button><button type="button" id="touchHelp" data-inspect-de="Hilfe" data-inspect-en="Help" >Hilfe</button></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="inspector-head"><span class="mini-preview">◇</span><div><strong id="selectedName">Kein Bauteil ausgewählt</strong><span id="selectedInfo">Modell oder Bauteil anklicken</span></div></div><div class="inspector-subhead" id="inspectorDescription">Komponenten gezielt bearbeiten · Änderungen wirken auf die Auswahl.</div><div aria-label="Werkzeuge" class="inspector-tabs" id="inspectorTabs" role="tablist"><button aria-controls="panel-material" aria-selected="true" class="inspector-tab active" data-panel="material" role="tab" type="button">Material</button><button aria-controls="panel-transform" aria-selected="false" class="inspector-tab" data-panel="transform" role="tab" type="button">Ausrichten</button><button aria-controls="panel-section" aria-selected="false" class="inspector-tab" data-panel="section" role="tab" type="button">Schnitt</button><button aria-controls="panel-display" aria-selected="false" class="inspector-tab" data-panel="display" role="tab" type="button">Ansicht</button><button aria-controls="panel-measure" aria-selected="false" class="inspector-tab" data-panel="measure" role="tab" type="button">Messen</button></div><div class="inspector-content" id="inspectorContent"><section aria-label="Material" class="inspector-panel active" id="panel-material" role="tabpanel"><div class="panel-label-row"><span>MATERIAL &amp; FARBE</span><button class="text-button" id="resetMaterialButton" title="Ursprüngliche Materialien wiederherstellen" type="button">Zurücksetzen</button></div><label class="field-label" for="materialPreset">Material-Vorlage</label><select id="materialPreset"><option value="original">Original aus CAD</option><option value="aluminium">Aluminium · satiniert</option><option value="steel">Edelstahl · gebürstet</option><option value="chrome">Chrom · glänzend</option><option value="copper">Kupfer</option><option value="brass">Messing</option><option value="plastic">Kunststoff · matt</option><option value="rubber">Gummi · schwarz</option><option value="glass">Glas · transparent</option><option value="custom">Benutzerdefiniert</option></select><div class="color-field"><div><span class="field-label">Grundfarbe</span><span class="small-sub">Farbe des ausgewählten Bauteils</span></div><input aria-label="Materialfarbe" id="materialColor" type="color" value="#8ca3b6"/></div><div class="range-row"><label for="metalnessRange">Metallisch</label><output id="metalnessValue">50 %</output></div><input id="metalnessRange" max="100" min="0" type="range" value="50"/><div class="range-row"><label for="roughnessRange">Rauheit</label><output id="roughnessValue">40 %</output></div><input id="roughnessRange" max="100" min="0" type="range" value="40"/><div class="range-row"><label for="opacityRange">Deckkraft</label><output id="opacityValue">100 %</output></div><input id="opacityRange" max="100" min="5" type="range" value="100"/><div class="panel-label-row"><span>TEILE &amp; KATEGORIEN</span></div><label class="field-label" for="partCategory">Kategorie der Auswahl</label><input autocomplete="off" id="partCategory" list="categoryList" placeholder="z. B. Pins, Wicklung, Kern" type="text"/><datalist id="categoryList"><option value="Pins"><option value="Kontakte"><option value="Gehäuse"><option value="Kern"><option value="Wicklung"><option value="Isolation"><option value="Verguss"><option value="Sonstige"></option></option></option></option></option></option></option></option></datalist><button class="panel-action" id="applyCategoryButton" type="button">Kategorie für Auswahl übernehmen</button><p class="dimension-note">Material und Kategorie können für mehrere Teile gleichzeitig gesetzt werden. Beim GLB-Export als separate Gruppen nutzbar.</p></section><section aria-label="Ausrichten" class="inspector-panel" id="panel-transform" role="tabpanel"><div class="panel-label-row"><span>AUSRICHTUNG &amp; ROTATION</span></div><div class="field-grid"><label>Achse<select id="rotationAxis"><option value="x">X-Achse</option><option value="y">Y-Achse</option><option selected="" value="z">Z-Achse</option></select></label><label>Winkel (°)<input id="rotationAngle" max="360" min="-360" step="1" type="number" value="90"/></label></div><div class="button-row"><button class="panel-action" id="rotateNegative" type="button">↶ -Winkel</button><button class="panel-action" id="rotatePositive" type="button">↷ +Winkel</button><button class="panel-action" id="rotate180" type="button">↻ 180°</button></div><p class="dimension-note">Dreht ausgewählte Bauteile gemeinsam um ihre Mitte – ohne Auswahl das gesamte Modell. Die Drehung verändert den Export.</p><div class="field-grid"><label>Eigene Drehvorlage<input id="rotationPresetName" placeholder="z. B. Pins nach oben" type="text"/></label><label>Gespeichert<select id="rotationPresetList"><option value="">Vorlage auswählen …</option></select></label></div><div class="button-row"><button class="panel-action" id="saveRotationPreset" type="button">Vorlage sichern</button><button class="panel-action" id="applyRotationPreset" type="button">Anwenden</button></div><div class="button-row"><button class="panel-action primary-action" id="saveProjectButton" type="button">Projekt speichern</button><button class="panel-action" id="loadProjectButton" type="button">Projekt öffnen</button></div></section><section aria-label="Schnitt" class="inspector-panel" id="panel-section" role="tabpanel"><div class="control-item section-control"><div><strong>Schnittebene 1</strong><span>Achse und Position auswählen</span></div><output id="sectionValue">0 %</output></div><div class="field-grid"><label>Achse<select id="sectionAxis"><option value="z">XY / Höhe Z</option><option value="x">YZ / X</option><option value="y">XZ / Y</option><option value="custom">Freier Normalvektor</option></select></label><label class="compact-check">Umkehren<input id="sectionInvert" type="checkbox"/></label></div><div class="field-grid hidden" id="customNormalFields"><label>nx<input id="sectionNx" step="0.1" type="number" value="0"/></label><label>ny<input id="sectionNy" step="0.1" type="number" value="0"/></label><label>nz<input id="sectionNz" step="0.1" type="number" value="1"/></label></div><input disabled="" id="sectionRange" max="100" min="-100" type="range" value="0"/><div class="control-item"><div><strong>Zweite Schnittebene</strong><span>Zusätzlicher Schnitt</span></div><label class="switch"><input id="section2Toggle" type="checkbox"/><span></span></label></div><div class="field-grid"><label>Achse<select id="section2Axis"><option value="x">YZ / X</option><option value="y">XZ / Y</option><option value="z">XY / Z</option></select></label><label class="compact-check">Umkehren<input id="section2Invert" type="checkbox"/></label></div><input disabled="" id="section2Range" max="100" min="-100" type="range" value="0"/></section><section aria-label="Ansicht" class="inspector-panel" id="panel-display" role="tabpanel"><div class="panel-label-row"><span>DARSTELLUNG</span></div><div class="control-item"><div><strong>Explosionsansicht</strong><span>Bauteile auseinanderziehen</span></div><output id="explodeValue">0 %</output></div><input id="explodeRange" max="100" min="0" type="range" value="0"/><div class="control-item" style="margin-top:13px"><div><strong>Transparenzmodus</strong><span>Alle Bauteile durchscheinend</span></div><label class="switch"><input id="xrayToggle" type="checkbox"/><span></span></label></div><div class="control-item"><div><strong>Hintergrund</strong><span>Heller oder dunkler Viewport</span></div><label class="switch"><input id="lightBackgroundToggle" type="checkbox"/><span></span></label></div><div class="control-item"><div><strong>Studio-Materialrendering</strong><span>Reflexionen und realistischere Metalle</span></div><label class="switch"><input id="studioToggle" type="checkbox"/><span></span></label></div><button class="panel-action" id="highResScreenshot" type="button">Renderbild als PNG (2×) speichern</button><label class="watermark-choice"><input checked="" id="watermarkToggle" type="checkbox"/> Wasserzeichen: CADVIEW by Simonlation</label></section><section aria-label="Messen" class="inspector-panel" id="panel-measure" role="tabpanel"><div class="panel-label-row"><span>ABMESSUNGEN</span><span class="unit-tag" id="inspectorUnit">mm</span></div><div class="dimensions"><div><span>Breite · X</span><strong id="dimX">—</strong></div><div><span>Tiefe · Y</span><strong id="dimY">—</strong></div><div><span>Höhe · Z</span><strong id="dimZ">—</strong></div></div><p class="dimension-note" id="dimensionNote">Abmessungen der Auswahl (oder des gesamten Modells). Angezeigte Maße entsprechen den importierten Koordinaten.</p><button class="panel-action" id="measureBoundsButton" type="button">Breite · Tiefe · Höhe einzeichnen</button><div class="field-grid"><label>Messpunkt-Fang<select id="measureSnap"><option value="auto">Automatisch · magnetisch</option><option value="vertex">Ecke □</option><option value="edge">Kante ━</option><option value="midpoint">Kantenmitte ◐</option><option value="quarter">Viertelpunkt ◔</option><option value="faceCenter">Flächenmitte ◉ (Mesh)</option><option value="surface">Freier Flächenpunkt</option></select></label><label>Maßeinheit<select id="measureUnits"><option value="original">Original</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="inch">Zoll</option></select></label></div>
-<div class="measure-appearance" role="group" aria-label="Bemaßung und Snap-Darstellung">
-  <div class="measure-appearance-heading">ANZEIGE &amp; FANGSYMBOL</div>
-  <div class="measure-appearance-row"><label for="measureLabelSize">Maßtext-Größe</label><output id="measureLabelSizeValue" for="measureLabelSize">130 %</output></div>
-  <input id="measureLabelSize" type="range" min="70" max="200" step="10" value="130" aria-label="Maßtext-Größe"/>
-  <div class="measure-appearance-row"><label for="measureSnapSize">Snap-Symbolgröße</label><output id="measureSnapSizeValue" for="measureSnapSize">13 px</output></div>
-  <input id="measureSnapSize" type="range" min="8" max="22" step="1" value="13" aria-label="Snap-Symbolgröße"/>
-  <label class="field-label" for="measureLabelStyle">Kontrast der Maßlabels</label>
-  <select id="measureLabelStyle"><option value="dark">Dunkel · hoher Kontrast</option><option value="light">Hell · hoher Kontrast</option></select>
-  <p class="dimension-note measure-gesture-hint">Messmodus: Klicken = Punkt setzen; Ziehen = Kamera drehen.</p>
-</div>
-<div class="panel-label-row" style="margin-top:10px"><span>MESSUNGEN</span><button class="text-button" id="clearAllMeasurements" type="button">Alle löschen</button></div><div class="measure-buttons"><button class="panel-action" id="undoLastMeasurement" type="button">↶ Rückgängig</button><button aria-pressed="true" class="panel-action" id="toggleMeasurementVisibility" type="button">◉ Maße ausblenden</button></div><p class="dimension-note snap-legend">□ Ecke · ◐ Kantenmitte · ◔ Viertelpunkt · ◉ Flächenmitte. <strong>Alt</strong> = Fang vorübergehend aus. Dreiecksnetze: angenäherte Punkte.</p><div class="measurement-list" id="measurementList"><p class="dimension-note">Zwei Punkte im 3D-Modell auswählen oder automatische Bemaßung hinzufügen.</p></div><p class="dimension-note">Ecken- und Kantenfang basieren auf Dreiecksnetzen. Das ist keine analytische CAD-Kantenmessung. Schnitte sind visuell und verändern die Datei nicht.</p></section></div></div>
-</aside>
-</div>
-<footer class="mobile-bottom-bar"><button type="button" id="mobileOpen" data-inspect-de="Öffnen" data-inspect-en="Open" >Öffnen</button><button type="button" id="mobileProperties" data-inspect-de="Inspektor" data-inspect-en="Inspector" aria-controls="rightSidebar">Inspektor</button><button type="button" id="mobileFullscreen" data-inspect-de="Vollbild" data-inspect-en="Fullscreen" >Vollbild</button></footer>
-</div>
-<input accept=".json,application/json" class="sr-only" id="projectInput" type="file"/>
-<input accept=".step,.stp,.iges,.igs,.brep,.stl,.obj,.glb,.gltf" class="sr-only" id="fileInput" type="file"/>
-<div aria-live="polite" class="toast hidden" id="toast" role="status"></div>
-<dialog aria-labelledby="helpTitle" class="help-dialog" id="helpDialog">
-<div class="help-head"><div><span class="eyebrow">CADVIEW STUDIO · GUIDE</span><h2 id="helpTitle">CADVIEW · Hilfe &amp; Bedienung</h2></div><button aria-label="Schließen" class="help-close" id="helpClose" type="button">×</button></div>
-<p id="helpIntro">Kamera drehen: linke Maustaste im 3D-Feld ziehen oder ↶ / ↷ verwenden · Verschieben: rechte Maustaste · Zoomen: Mausrad. „↻ Teil 90°“ dreht die Geometrie. Mit Strg-Klick mehrere Teile auswählen.</p>
-<div class="shortcut-grid" id="shortcutGrid"></div>
-<div class="help-tools"><button type="button" id="inputDiagnosticsButton" class="panel-action" title="Eingaben, Kamera und Darstellungsstatus überprüfen; Diagnose kopieren">Diagnose kopieren</button></div>
-<p class="help-foot" data-local-de="Messmodus: Klicken = Punkt setzen; Ziehen = Kamera drehen." data-local-en="Measure mode: click to set a point; drag to orbit the camera.">Messmodus: Klicken = Punkt setzen; Ziehen = Kamera drehen.</p>
-<p class="help-foot" data-local-de="Windows-Dateizuordnung: Installiere CADVIEW als PWA und wähle es unter Öffnen mit als Standard-App für .stp, .step, .igs, .iges, .stl, .obj oder .glb. Nach PWA-Updates kann erneutes Installieren nötig sein." data-local-en="Windows file associations: Install CADVIEW as a PWA, then choose it under Open with as the default for .stp, .step, .igs, .iges, .stl, .obj or .glb. Reinstalling may be required after PWA updates.">Windows-Dateizuordnung: Installiere CADVIEW als PWA und wähle es unter Öffnen mit als Standard-App für .stp, .step, .igs, .iges, .stl, .obj oder .glb. Nach PWA-Updates kann erneutes Installieren nötig sein.</p>
-<p class="help-foot" data-local-de="Touch: Antippen wählt ein Teil. Ziehen dreht die Kamera. Zwei Finger zoomen und verschieben. Unter Vollbild kannst du den experimentellen Gyro-Orbit starten und die aktuelle Haltung zentrieren." data-local-en="Touch: tap to select a part, drag to orbit, or use two fingers to zoom and pan. In fullscreen you can start experimental gyro orbit and recenter at the current pose."></p><p class="help-foot" id="helpDisclaimer">Messfang arbeitet auf gerenderten Dreiecksnetzen. Mesh-Ecken sind nicht zwingend geometrische CAD-Ecken. Die X/Y/Z-Anzeige zeigt die festen Weltachsen relativ zur aktuellen Kamerarichtung.</p>
-<label class="help-option"><input checked="" id="skipOnboarding" type="checkbox"/> Diese Hilfe beim Start nicht erneut anzeigen</label>
-<div class="help-actions"><button class="panel-action primary-action" id="helpConfirm" type="button">Verstanden</button></div>
-</dialog>
-<script src="./app.js?v=step-detail1" type="module"></script>
-<script defer src="./gui.js?v=m2"></script></body>
+<input type="file" id="fileInput" class="sr-only" accept=".step,.stp,.iges,.igs,.brep,.nexf,.stl,.glb,.gltf,.obj">
+<input type="file" id="workInput" class="sr-only" accept=".json">
+<dialog id="helpDialog"></dialog>
+<script type="module" src="./js/entry-viewer.js"></script>
+</body>
 </html>

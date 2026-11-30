@@ -19,10 +19,10 @@ for (const filename of ['app.js', 'gui.js', 'occt-worker.js', 'sw.js']) {
   execFileSync(process.execPath, ['--check', new URL('../'+filename, import.meta.url).pathname], {stdio:'pipe'});
 }
 
-assert.equal(manifest.id, '/cadview-studio/', 'CADVIEW PWA must have a unique identity');
-assert.equal(manifest.scope, '/cadview-studio/', 'CADVIEW PWA must have its own scope');
+assert.equal(manifest.id, '/cadview-studio/v1/', 'CADVIEW PWA must have a unique identity');
+assert.equal(manifest.scope, '/cadview-studio/v1/', 'CADVIEW PWA must have its own scope');
 assert.ok(Array.isArray(manifest.file_handlers)&&manifest.file_handlers.length>0,'CAD file association registration missing');
-const cadHandler=manifest.file_handlers.find(h=>h.action==='/cadview-studio/');
+const cadHandler=manifest.file_handlers.find(h=>h.action==='/cadview-studio/v1/');
 assert.ok(cadHandler,'CAD file handlers must launch within the CADVIEW PWA scope');
 const allowedExt=new Set(Object.values(cadHandler.accept).flat());
 for(const ext of ['.stp','.step','.igs','.iges','.stl','.obj','.glb','.brep']){

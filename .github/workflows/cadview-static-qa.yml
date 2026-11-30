@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: '22'
       - name: JavaScript syntax, DOM IDs, PWA identity and render hooks
-        run: node tests/check-release.mjs
+        run: node v1/tests/check-release.mjs

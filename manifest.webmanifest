@@ -1,30 +1,29 @@
 {
-  "id": "/cadview-studio/",
-  "name": "CADVIEW Studio – 3D CAD Viewer",
+  "id": "./?app=cadview-viewer",
+  "name": "CADVIEW Studio · SIMONLATION",
   "short_name": "CADVIEW",
-  "description": "STEP, IGES, GLB, STL und OBJ im installierbaren 3D-CAD-Viewer bearbeiten, messen, gruppieren und exportieren.",
+  "description": "STEP-, IGES-, NEXF-Modelle im Browser ansehen, messen und schneiden. Lokal, ohne Upload.",
   "lang": "de",
-  "start_url": "/cadview-studio/",
-  "scope": "/cadview-studio/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#121A18",
   "theme_color": "#121A18",
-  "orientation": "any",
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "./apps/cadview/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "./apps/cadview/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/maskable-512.png",
+      "src": "./apps/cadview/icons/maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -32,8 +31,8 @@
   ],
   "file_handlers": [
     {
-      "action": "/cadview-studio/",
-      "name": "CADVIEW Studio – 3D-CAD-Datei öffnen",
+      "action": "./",
+      "name": "CADVIEW Studio – 3D-Datei öffnen",
       "accept": {
         "model/step": [
           ".stp",
@@ -56,7 +55,8 @@
           ".gltf"
         ],
         "application/octet-stream": [
-          ".brep"
+          ".brep",
+          ".nexf"
         ]
       }
     }
