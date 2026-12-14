@@ -1,10 +1,10 @@
 {
   "channel": "preview",
   "version": "0.2.2",
-  "revision": "channel-r2",
+  "revision": "channel-r3",
   "sourceCommit": "18dbdcfa0c6cf3b27c0c1134862b7375ee4ca741",
   "status": "editor-build-tested",
-  "notes": "P1–P4 editor build passed model and browser tests",
+  "notes": "CAD Light 0.1.2: shared theme, incremental BREP replay, mesh reuse and planar STEP face editing; 6 CAD browser tests passed.",
   "editorVersion": "0.1.2-alpha",
   "editorSourceCommit": "956066faa11628e496a7361c3267a8401b82ff90",
   "defaultMode": "editor"
