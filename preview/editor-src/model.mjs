@@ -13,6 +13,8 @@ case 'cylinder':pos(p.r);pos(p.h);vec(p.at);bodies.add(f.id);break;
 case 'sphere':pos(p.r);vec(p.at);bodies.add(f.id);break;
 case 'import':if(typeof p.step!=='string'||p.step.length>12e6||!p.step.includes('ISO-10303-21'))throw Error('Ungültiges STEP');bodies.add(f.id);break;
 case 'extrude':case 'revolve':if(!sketches.has(p.sketch))throw Error('Skizze fehlt');if(f.type==='extrude'){num(p.distance);if(Math.abs(p.distance)<1e-5)throw Error('Extrusion ist null')}else{num(p.angle,1e-5,360);num(p.axisX)}if(p.mode==='new')bodies.add(f.id);else{if(!['add','cut','intersect'].includes(p.mode))throw Error('Ungültiger Modus');body('target')}break;
+case 'face-extrude':body('target');vec(p.face?.center);vec(p.face?.normal);num(p.distance);if(Math.abs(p.distance)<1e-5||Math.abs(Math.hypot(...p.face.normal)-1)>1e-4)throw Error('Ungültige Fläche oder Distanz');break;
+case 'remove':body('target');bodies.delete(p.target);break;
 case 'move':body('target');vec(p.delta);break;
 case 'rotate':body('target');vec(p.axis);if(Math.hypot(...p.axis)<1e-5)throw Error('Nullachse');vec(p.origin);num(p.angle,-360,360);break;
 case 'union':case 'subtract':case 'intersect':body('target');body('tool');if(p.target===p.tool||typeof p.keepTool!=='boolean')throw Error('Zwei unterschiedliche Körper wählen');if(!p.keepTool)bodies.delete(p.tool);break;

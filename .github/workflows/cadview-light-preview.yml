@@ -65,7 +65,7 @@ jobs:
           rm -rf preview/editor
           mkdir -p preview/editor
           cp -a /tmp/cadview-light-dist/. preview/editor/
-          node -e "const fs=require('fs');const p='preview/CHANNEL.json';const d=JSON.parse(fs.readFileSync(p));d.status='editor-build-tested';d.editorVersion='0.1.1-alpha';d.editorSourceCommit=process.env.GITHUB_SHA;d.notes='P1–P4 editor build passed model and browser tests';fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n')"
+          node -e "const fs=require('fs');const p='preview/CHANNEL.json';const d=JSON.parse(fs.readFileSync(p));d.status='editor-build-tested';d.editorVersion='0.1.2-alpha';d.editorSourceCommit=process.env.GITHUB_SHA;d.notes='P1–P4 editor build passed model and browser tests';fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n')"
           git add -f preview/editor preview/CHANNEL.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
