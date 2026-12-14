@@ -42,3 +42,22 @@ test('distinct PWA identities and cache families',()=>{
   assert.doesNotMatch(read('sw.js'),/startsWith\('cadview-preview-/);
   assert.doesNotMatch(read('preview/sw.js'),/startsWith\('cadview-viewer-/);
 });
+
+test('Preview defaults to editor, viewer and file URLs remain reachable',()=>{
+  const html=read('preview/index.html');
+  const js=html.match(/<script id="preview-entry-route">([\s\S]*?)<\/script>/)[1];
+  function route(path){let next=null;vm.runInNewContext(js,{URL,location:{href:root+path,replace:u=>next=u}});return next}
+  assert.equal(route('preview/'),root+'preview/editor/');
+  assert.equal(route('preview/index.html'),root+'preview/editor/');
+  assert.equal(route('preview/?mode=viewer'),null);
+  assert.equal(route('preview/?demo=fase'),null);
+  assert.equal(route('preview/?file=sample.step'),null);
+  for(const path of ['preview/editor/index.html','preview/editor-src/index.html']){
+    assert.match(read(path),/href="\.\.\/\?mode=viewer"/);
+  }
+  const editor=read('preview/editor/index.html');
+  assert.match(editor,/assets\/index-[^"]+\.js/);
+  const jsAsset=editor.match(/src="(\.\/assets\/[^"]+\.js)"/)[1];
+  assert.ok(existsSync(resolve('preview/editor',jsAsset)));
+  assert.match(read('preview/editor/sw.js'),/cadview-light-editor-preview-/);
+});

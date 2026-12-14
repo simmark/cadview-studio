@@ -1,10 +1,11 @@
 {
   "channel": "preview",
   "version": "0.2.2",
-  "revision": "channel-r1",
+  "revision": "channel-r2",
   "sourceCommit": "18dbdcfa0c6cf3b27c0c1134862b7375ee4ca741",
   "status": "editor-build-tested",
-  "notes": "P1–P4 editor build passed model and browser tests",
+  "notes": "P1–P4 passed model and browser tests; Preview now opens the editor directly. Viewer remains available with ?mode=viewer.",
   "editorVersion": "0.1.1-alpha",
-  "editorSourceCommit": "dd249dbf7b3c8e899d2f66c63e3c17991203424d"
+  "editorSourceCommit": "dd249dbf7b3c8e899d2f66c63e3c17991203424d",
+  "defaultMode": "editor"
 }
