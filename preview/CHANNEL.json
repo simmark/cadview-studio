@@ -4,8 +4,8 @@
   "revision": "channel-r4",
   "sourceCommit": "18dbdcfa0c6cf3b27c0c1134862b7375ee4ca741",
   "status": "editor-build-tested",
-  "notes": "CAD Light 0.1.3: tested interactive face dragging, exact edge editing, accelerated picking and delta transport; compact overlay follow-up in CI.",
+  "notes": "P1–P4 editor build passed model and browser tests",
   "editorVersion": "0.1.3-alpha",
-  "editorSourceCommit": "934543cd356cf0f4c46aca17d19ca85c98b84981",
+  "editorSourceCommit": "4b231de5e12eb1d4ed73fb43ea4e5928ef7bc9f1",
   "defaultMode": "editor"
 }
