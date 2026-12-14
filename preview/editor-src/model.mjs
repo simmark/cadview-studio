@@ -18,7 +18,7 @@ case 'remove':body('target');bodies.delete(p.target);break;
 case 'move':body('target');vec(p.delta);break;
 case 'rotate':body('target');vec(p.axis);if(Math.hypot(...p.axis)<1e-5)throw Error('Nullachse');vec(p.origin);num(p.angle,-360,360);break;
 case 'union':case 'subtract':case 'intersect':body('target');body('tool');if(p.target===p.tool||typeof p.keepTool!=='boolean')throw Error('Zwei unterschiedliche Körper wählen');if(!p.keepTool)bodies.delete(p.tool);break;
-case 'fillet':case 'chamfer':body('target');pos(p.radius);break;
+case 'fillet':case 'chamfer':body('target');pos(p.radius);if(p.edge){vec(p.edge.start);vec(p.edge.end);vec(p.edge.mid);if(typeof p.edge.kind!=='string')throw Error('Kantenreferenz fehlt')}break;
 case 'hole':body('target');plane();vec(p.at);pos(p.radius);pos(p.depth);break;
 default:throw Error('Unbekannte Operation: '+f.type);
 }}return doc}
