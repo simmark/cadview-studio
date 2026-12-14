@@ -4,3 +4,5 @@ Browser-native OCCT/Replicad editor, adapted from the prior alpha package. No ge
 0.1.2: shared CADVIEW design tokens and theme, persistent bounded BREP snapshots, cached tessellation, on-demand rendering, planar face selection and normal extrusion/cut, body removal. Face matching rejects ambiguous centers/normals. Multi-solid assembly splitting and arbitrary surface edits remain future work.
 
 0.1.3: BVH face picking, exact BREP edge groups, hover feedback, selection filters, screen-space push/pull handle with approximate translated-face preview (Enter/Apply commits exact BREP), edge-specific fillet/chamfer, mesh delta transport, per-stage timing. No guarantee of a fixed OCCT boolean runtime on industrial models.
+
+0.1.3 interaction follow-up: compact face overlays (only selected triangles), translucent swept side walls in the approximate drag preview, stale hover cleanup, end-to-end response timing, viewport edge selection regression test.
