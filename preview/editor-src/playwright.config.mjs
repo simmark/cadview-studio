@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'.',testMatch:'cad.spec.mjs',timeout:180000,workers:1,use:{baseURL:'http://127.0.0.1:4173',headless:true,launchOptions:{args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}},webServer:{command:'npm run preview -- --port 4173 --strictPort',url:'http://127.0.0.1:4173',timeout:120000,reuseExistingServer:false}});

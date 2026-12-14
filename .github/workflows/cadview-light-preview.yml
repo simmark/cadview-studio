@@ -1,0 +1,73 @@
+name: CADVIEW Light preview build
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'preview/editor-src/**'
+      - '.github/workflows/cadview-light-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cadview-light-preview
+  cancel-in-progress: true
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: preview/editor-src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Include dependency licenses
+        run: |
+          mkdir -p dist/licenses
+          for pkg in replicad replicad-opencascadejs three; do
+            mkdir -p "dist/licenses/$pkg"
+            find "node_modules/$pkg" -maxdepth 2 -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' \) -exec cp {} "dist/licenses/$pkg/" \;
+          done
+          npm ls --all --json > dist/licenses/dependency-tree.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cadview-light-preview
+          path: preview/editor-src/dist/
+          if-no-files-found: error
+  publish-build:
+    needs: build-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check source revision
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            echo "Source changed; refusing stale preview publish"
+            exit 1
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: cadview-light-preview
+          path: /tmp/cadview-light-dist
+      - name: Commit only tested preview build
+        run: |
+          rm -rf preview/editor
+          mkdir -p preview/editor
+          cp -a /tmp/cadview-light-dist/. preview/editor/
+          node -e "const fs=require('fs');const p='preview/CHANNEL.json';const d=JSON.parse(fs.readFileSync(p));d.status='editor-build-tested';d.editorVersion='0.1.1-alpha';d.editorSourceCommit=process.env.GITHUB_SHA;d.notes='P1–P4 editor build passed model and browser tests';fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n')"
+          git add -f preview/editor preview/CHANNEL.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "Publish tested CADVIEW Light preview build"
+          git push origin HEAD:main

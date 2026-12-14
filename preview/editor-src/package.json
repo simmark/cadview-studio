@@ -1,0 +1,21 @@
+{
+  "name": "simonlation-cadview-light-preview",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && node offline.mjs",
+    "test": "node --test model.test.mjs",
+    "test:browser": "playwright test",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "replicad": "0.20.2",
+    "replicad-opencascadejs": "0.20.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.1",
+    "@playwright/test": "1.56.1"
+  }
+}

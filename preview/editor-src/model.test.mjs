@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {empty,append,validate,polygon,History} from './model.mjs';
+const box={w:10,d:10,h:10,at:[0,0,0]};
+test('empty and primitive validation',()=>{assert.equal(validate(empty()).features.length,0);assert.throws(()=>append(empty(),'box',{...box,w:0}));assert.throws(()=>append(empty(),'box',{...box,h:NaN}));assert.equal(append(empty(),'box',box).features.length,1)});
+test('polygon validity',()=>{polygon([[0,0],[10,0],[10,10],[0,10]]);assert.throws(()=>polygon([[0,0],[10,10],[0,10],[10,0]]));assert.throws(()=>polygon([[0,0],[0,0],[1,1]]))});
+test('dependencies and immutable history',()=>{const h=new History(),d=append(empty(),'box',box),id=d.features[0].id;h.commit(d);assert.throws(()=>append(d,'subtract',{target:id,tool:id,keepTool:false}));h.commit(append(d,'move',{target:id,delta:[1,2,3]}));h.undo();assert.equal(h.current.features.length,1);h.redo();assert.equal(h.current.features.length,2);assert.equal(d.features.length,1)});
+test('sketch extrusion references',()=>{assert.throws(()=>append(empty(),'extrude',{sketch:'missing',distance:2,mode:'new'}));const s=append(empty(),'sketch',{plane:'XY',offset:0,profile:{kind:'circle',center:[0,0],radius:2}});assert.equal(append(s,'extrude',{sketch:s.features[0].id,distance:5,mode:'new'}).features.length,2)});
