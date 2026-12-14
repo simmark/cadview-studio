@@ -1,0 +1,8 @@
+{
+  "three": "0.180.0",
+  "three-mesh-bvh": "0.10.0",
+  "fflate": "0.8.2",
+  "replicad": "1.2.1",
+  "replicad-opencascadejs": "1.2.1",
+  "occt-import-js": "0.0.23"
+}

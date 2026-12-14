@@ -1,0 +1,1 @@
+async function sha256Hex(bytes){const data=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes),digest=await globalThis.crypto.subtle.digest("SHA-256",data);return[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("")}const utf8={encode:s=>new TextEncoder().encode(s),decode:b=>new TextDecoder("utf-8",{fatal:!0}).decode(b)};export{sha256Hex,utf8};

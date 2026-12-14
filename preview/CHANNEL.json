@@ -1,0 +1,8 @@
+{
+  "channel": "preview",
+  "version": "0.2.2",
+  "revision": "channel-r1",
+  "sourceCommit": "18dbdcfa0c6cf3b27c0c1134862b7375ee4ca741",
+  "status": "baseline-no-editor-yet",
+  "notes": "Initial isolated viewer baseline; experimental editor is not deployed yet."
+}

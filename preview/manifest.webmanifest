@@ -1,0 +1,35 @@
+{
+  "id": "./?app=cadview-preview",
+  "name": "CADVIEW Studio Preview · SIMONLATION",
+  "short_name": "CADVIEW Preview",
+  "description": "Experimenteller CADVIEW-Testkanal. Lokale Verarbeitung.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121A18",
+  "theme_color": "#121A18",
+  "icons": [
+    {
+      "src": "./apps/cadview/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./apps/cadview/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./apps/cadview/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
+}

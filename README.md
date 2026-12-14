@@ -8,3 +8,7 @@ Stand und Umfang: `BUILD.json`. Das bisherige CADVIEW 1.5 liegt unverändert im 
 
 Bibliotheken: three.js (MIT), three-mesh-bvh (MIT), fflate (MIT), occt-import-js (LGPL-2.1) auf Basis von Open CASCADE Technology;
 Lizenztexte in `vendor/`.
+
+## Release-Kanäle
+
+Stable bleibt im Repository-Wurzelverzeichnis; der getrennte Testbuild liegt unter `preview/`. Details und Freigabeprozess: [Release Channels](docs/RELEASE-CHANNELS.md).

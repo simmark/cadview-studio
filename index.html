@@ -80,6 +80,13 @@
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register(new URL('../../sw.js', document.baseURI), { scope: new URL('../../', document.baseURI).href, updateViaCache: 'none' }).then(r => r.update()).catch(() => {}));
 </script>
+<style>
+.cv-channel{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--sl-line,#a6a6a6);border-radius:6px;text-decoration:none;color:inherit;font-size:12px;line-height:1.2;white-space:nowrap}
+.cv-channel:focus-visible{outline:2px solid #d88a46;outline-offset:2px}
+.cv-channel .cv-channel-state{font-weight:600}.cv-channel[data-channel="preview"]{border-color:#d88a46;background:rgba(216,138,70,.15)}
+.cv-channel-arrow{opacity:.7}.cv-channel-short{display:none}
+@media(max-width:900px){.cv-channel-long{display:none}.cv-channel-short{display:inline}.cv-channel{padding:5px}.cv-tabs{min-width:0;flex:1 1 auto}.cv-spacer{display:none}}
+</style>
 </head>
 <body>
 <div class="cv-app" id="app" data-left="open" data-right="open">
@@ -88,6 +95,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListe
     <a class="cv-lockup" href="https://simonlation.com/launcher.html" aria-label="SIMONLATION Launcher" id="lockup"></a>
     <nav class="cv-tabs" id="tabs" role="tablist" aria-label="Arbeitsmodus"></nav>
     <div class="cv-spacer"></div>
+    <a id="channelSwitch" class="cv-channel" data-channel="stable" href="../../preview/" aria-label="Neue Features testen: Preview öffnen" title="Neue Features testen"><span class="cv-channel-state">Stable</span><span class="cv-channel-arrow" aria-hidden="true">⇄</span><span class="cv-channel-long">Neue Features testen</span><span class="cv-channel-short" aria-hidden="true">Test</span></a>
     <div class="cv-file" id="fileChip" hidden></div>
     <div class="cv-actions" id="actions"></div>
   </header>
@@ -114,5 +122,10 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListe
 <input type="file" id="workInput" class="sr-only" accept=".json">
 <dialog id="helpDialog"></dialog>
 <script type="module" src="./js/entry-viewer.js"></script>
+<script>
+document.getElementById('channelSwitch').addEventListener('click',function(e){
+  if(window.cadview?.engine?.document && !confirm('Beim Versionswechsel wird das geöffnete Modell geschlossen. Bitte speichere Änderungen zuerst. Jetzt wechseln?')) e.preventDefault();
+});
+</script>
 </body>
 </html>
