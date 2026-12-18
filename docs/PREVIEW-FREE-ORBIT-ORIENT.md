@@ -1,6 +1,6 @@
 # Preview: freie 360°-Drehung und Ausrichten (Viewer)
 
-Stand: Preview-Kanal `channel-r5`. Nur `preview/` wurde geändert, Stable (Wurzel) ist unberührt.
+Stand: Preview-Kanal `channel-r5`, am 18.12.2026 auf ausdrückliche Freigabe auch in Stable (Wurzel, `channel-r2`) übernommen. Stable und Preview enthalten dieselben Dateien dieser Funktion; der Editor in `preview/editor/` ist nicht betroffen.
 
 ## Was neu ist
 
@@ -21,7 +21,7 @@ Stand: Preview-Kanal `channel-r5`. Nur `preview/` wurde geändert, Stable (Wurze
      Die Originaldatei bleibt unverändert. Strg+Z macht jeden Schritt rückgängig.
    - Das Etikett „geändert“ erscheint nur bei echten Geometrieänderungen, nicht bei reinem Ausrichten.
 
-## Geänderte und neue Dateien (alles unter `preview/`)
+## Geänderte und neue Dateien (identisch unter `preview/` und in der Wurzel)
 
 - neu: `src/register/orient.js` (Operation `orient`, versteckt, Matrix × bestehende Körpermatrix)
 - neu: `apps/cadview/js/orient.js` (Oberfläche und Logik)
@@ -38,7 +38,7 @@ Bei einem neuen Build werden diese Änderungen überschrieben. Zum Übernehmen:
 
 1. `navigation.js`, `register/orient.js` und `apps/cadview/js/orient.js` ins Quell-Repo kopieren.
 2. Die Hooks dort von Hand setzen oder nach dem Build erneut ausführen:
-   `node tools/preview-orient-hooks.mjs preview` (idempotent; jeder Anker muss genau einmal passen).
+   `node tools/preview-orient-hooks.mjs preview` (Preview) bzw. `node tools/preview-orient-hooks.mjs .` (Stable) (idempotent; jeder Anker muss genau einmal passen).
 3. `node --test tools/channel-check.test.mjs` laufen lassen.
 
 ## Getestet (Chrome, headless, lokal)

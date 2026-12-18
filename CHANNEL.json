@@ -1,8 +1,8 @@
 {
   "channel": "stable",
   "version": "0.2.2",
-  "revision": "channel-r1",
+  "revision": "channel-r2",
   "sourceCommit": "18dbdcfa0c6cf3b27c0c1134862b7375ee4ca741",
   "status": "stable",
-  "notes": "Released viewer, unchanged geometry engine."
+  "notes": "Viewer with free trackball rotation and Ausrichten mode (promoted from preview channel-r5); geometry engine unchanged."
 }
